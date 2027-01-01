@@ -29,21 +29,15 @@ export const CartDrawer: React.FC = () => {
 
   const itemLines = cart.map((item) => {
     const title = item.title || "Artwork";
-    const subtotal = item.price * item.quantity;
-    return `Product: ${title}\n- Frame: ${item.size} (${item.color})\n- Quantity: ${item.quantity}\n- Price: ₹${item.price.toLocaleString()}\n- Product Subtotal: ₹${subtotal.toLocaleString()}`;
+    return `Artwork: ${title}\n- Quantity: ${item.quantity}`;
   });
 
   const rawMessage = [
-    "Hello NamiArts! I would like to place an order for the following physical photo frames:",
+    "Hello NamiArts! I would like to inquire about the following artwork(s):",
     "",
     itemLines.join("\n\n"),
     "",
-    "-------------------",
-    `Products Subtotal: ₹${itemsSubtotal.toLocaleString()}`,
-    `Delivery Charges: ₹${deliveryCharge}`,
-    `Grand Total: ₹${totalPrice.toLocaleString()}`,
-    "",
-    "Please confirm availability and payment details.",
+    "Please share more details and availability.",
   ].join("\n");
 
   const whatsappMessage = encodeURIComponent(rawMessage);

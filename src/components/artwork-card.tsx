@@ -32,7 +32,7 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = React.memo(({
 }) => {
   const cardRef = useRef<HTMLDivElement>(null);
   const [transformStyle, setTransformStyle] = useState({ transform: "perspective(1000px) rotateX(0deg) rotateY(0deg)" });
-  const { openFrameSelection } = useCart();
+  const { addToCart, setIsCartOpen } = useCart();
   const [detectedAspect, setDetectedAspect] = useState<number | undefined>(undefined);
 
   const categoryColor = getCategoryBadgeBg(category);
@@ -98,16 +98,18 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = React.memo(({
   const handleAddToCart = (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    openFrameSelection({
-      id,
+    const numericPrice = typeof price === "number" ? price : Number(String(price).replace(/[^0-9.]/g, "")) || 0;
+    addToCart({
+      artworkId: id,
       title,
-      price,
       imageUrl,
+      size: "A4",
+      color: "Black",
+      price: numericPrice,
       orientation,
-      width,
-      height,
       aspectRatio: computedAspect,
     });
+    setIsCartOpen(true);
   };
 
   return (
@@ -129,12 +131,14 @@ export const ArtworkCard: React.FC<ArtworkCardProps> = React.memo(({
           onContextMenu={(e) => e.preventDefault()}
         >
 
-          {/* Invisible protection shield overlay */}
-          <Link 
-            href={`/artwork/${id}`}
-            className="absolute inset-0 z-20" 
+          {/* Invisible click-to-cart overlay */}
+          <button
+            type="button"
+            onClick={handleAddToCart}
+            className="absolute inset-0 z-20 cursor-pointer"
             onContextMenu={(e) => e.preventDefault()}
-            title="Click to view artwork & select frame"
+            title="Click to add artwork to cart"
+            aria-label={`Add ${title} to cart`}
           />
           
           {/* Watermark Overlay */}

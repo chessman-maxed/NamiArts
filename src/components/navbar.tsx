@@ -99,38 +99,31 @@ export const Navbar = () => {
             <div className="relative group flex items-center gap-1 cursor-pointer py-1">
               <Link
                 href="/#collections"
-                className="text-sm font-medium tracking-wide text-neutral-900 hover:text-[#c39e2e] transition-colors"
+                className={`text-sm font-medium tracking-wide hover:text-[#c39e2e] transition-colors ${scrolled ? "text-white" : "text-neutral-900"}`}
               >
                 Artworks
               </Link>
-              <svg className="w-3.5 h-3.5 text-neutral-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className={`w-3.5 h-3.5 transition-colors ${scrolled ? "text-neutral-300" : "text-neutral-600"}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </div>
             <Link
               href="/stories"
-              className="text-sm font-medium tracking-wide text-neutral-900 hover:text-[#c39e2e] transition-colors relative group py-1"
+              className={`text-sm font-medium tracking-wide hover:text-[#c39e2e] transition-colors relative group py-1 ${scrolled ? "text-white" : "text-neutral-900"}`}
             >
               Stories
             </Link>
             <Link
               href="/#about"
-              className="text-sm font-medium tracking-wide text-neutral-900 hover:text-[#c39e2e] transition-colors relative group py-1"
+              className={`text-sm font-medium tracking-wide hover:text-[#c39e2e] transition-colors relative group py-1 ${scrolled ? "text-white" : "text-neutral-900"}`}
             >
               About Us
             </Link>
             <Link
               href="/#contact"
-              className="text-sm font-medium tracking-wide text-neutral-900 hover:text-[#c39e2e] transition-colors relative group py-1"
+              className={`text-sm font-medium tracking-wide hover:text-[#c39e2e] transition-colors relative group py-1 ${scrolled ? "text-white" : "text-neutral-900"}`}
             >
               Contact
-            </Link>
-            <Link
-              href="/referral"
-              className="text-sm font-medium tracking-wide text-[#d4af37] hover:text-[#e6c86e] transition-colors relative group py-1 flex items-center gap-1.5 font-semibold"
-            >
-              <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
-              Referral Program
             </Link>
           </div>
 
@@ -225,14 +218,6 @@ export const Navbar = () => {
               className="text-base font-medium text-neutral-300 hover:text-[#d4af37] hover:pl-2 transition-all duration-350 ease-out"
             >
               Contact
-            </Link>
-            <Link
-              href="/referral"
-              onClick={() => setIsOpen(false)}
-              className="text-base font-semibold text-[#d4af37] hover:pl-2 transition-all duration-350 ease-out flex items-center gap-2"
-            >
-              <Sparkles className="w-4 h-4 text-[#d4af37]" />
-              Referral Program
             </Link>
           </div>
         </div>

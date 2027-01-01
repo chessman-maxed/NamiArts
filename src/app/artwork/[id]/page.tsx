@@ -24,7 +24,7 @@ export default function ArtworkDetails() {
   const params = useParams();
   const router = useRouter();
   const id = params.id as string;
-  const { openFrameSelection } = useCart();
+  const { addToCart, setIsCartOpen } = useCart();
 
   const [artwork, setArtwork] = useState<Artwork | null>(null);
 
@@ -240,23 +240,30 @@ export default function ArtworkDetails() {
                 </div>
 
                 <div className="flex flex-col gap-3">
-                  {/* Select Frame Button */}
+                  {/* Add to Cart Button */}
                   {agreed ? (
                     <button
-                      onClick={() =>
-                        openFrameSelection({
-                          id: artwork.id,
+                      onClick={() => {
+                        const numericPrice =
+                          typeof artwork.price === "number"
+                            ? artwork.price
+                            : Number(String(artwork.price).replace(/[^0-9.]/g, "")) || 0;
+                        addToCart({
+                          artworkId: artwork.id,
                           title: artwork.title,
-                          price: artwork.price,
                           imageUrl: artwork.imageUrl,
+                          size: "A4",
+                          color: "Black",
+                          price: numericPrice,
                           orientation: artwork.orientation,
                           aspectRatio: aspect,
-                        })
-                      }
+                        });
+                        setIsCartOpen(true);
+                      }}
                       className="w-full flex items-center justify-center gap-3 py-3.5 px-6 rounded-xl bg-[#d4af37] hover:bg-[#b5942d] text-black font-extrabold transition-all duration-300 shadow-[0_4px_20px_rgba(212,175,55,0.25)] text-center text-sm cursor-pointer"
                     >
                       <ShoppingBag className="w-5 h-5" />
-                      Select Frame
+                      Add to Cart
                     </button>
                   ) : (
                     <button

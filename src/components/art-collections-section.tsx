@@ -8,6 +8,7 @@ import { ArrowRight, Award, Download, Heart, BookOpen } from "lucide-react";
 import { collection, query, orderBy, onSnapshot } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 import { AnimatedSection } from "@/components/animated-section";
+import { useCart } from "@/context/cart-context";
 
 interface ArtworkData {
   id: string;
@@ -36,6 +37,7 @@ interface ArtCollectionsSectionProps {
 }
 
 export default function ArtCollectionsSection({ artworks = [] }: ArtCollectionsSectionProps) {
+  const { addToCart, setIsCartOpen } = useCart();
   const [stories, setStories] = useState<StoryData[]>([]);
 
   // Fetch published stories from Firestore "stories" collection
@@ -316,11 +318,28 @@ export default function ArtCollectionsSection({ artworks = [] }: ArtCollectionsS
                     categoryArtworks.map((art) => {
                       const aspectClass = art.orientation === "landscape" ? "aspect-[16/9]" : "aspect-[3/4]";
                       return (
-                        <Link
+                        <button
+                          type="button"
                           key={art.id}
-                          href={`/artwork/${art.id}`}
+                          onClick={() => {
+                            const numericPrice =
+                              typeof art.price === "number"
+                                ? art.price
+                                : Number(String(art.price).replace(/[^0-9.]/g, "")) || 0;
+                            addToCart({
+                              artworkId: art.id,
+                              title: art.title,
+                              imageUrl: art.imageUrl,
+                              size: "A4",
+                              color: "Black",
+                              price: numericPrice,
+                              orientation: art.orientation,
+                              aspectRatio: art.aspectRatio,
+                            });
+                            setIsCartOpen(true);
+                          }}
                           style={{ backgroundColor: cat.badgeBg }}
-                          className="group relative flex flex-col rounded-xl overflow-hidden p-1.5 border border-white/20 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 select-none protected-image w-full"
+                          className="group relative flex flex-col rounded-xl overflow-hidden p-1.5 border border-white/20 shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 select-none protected-image w-full cursor-pointer text-left"
                           onContextMenu={(e) => e.preventDefault()}
                         >
                           {/* Proportional Category-Colored Background Frame */}
@@ -336,7 +355,7 @@ export default function ArtCollectionsSection({ artworks = [] }: ArtCollectionsS
                             <div className="watermark-overlay opacity-30" />
                             <div className="watermark-text text-[10px]">NamiArts</div>
                           </div>
-                        </Link>
+                        </button>
                       );
                     })
                   )}
@@ -364,7 +383,7 @@ export default function ArtCollectionsSection({ artworks = [] }: ArtCollectionsS
         </div>
 
         {/* Bottom Feature Highlights Bar (Matching Reference Image) */}
-        <div className="mt-16 pt-10 border-t border-[#E5E3DC] grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+        <div className="mt-16 pt-10 border-t border-[#E5E3DC] grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto text-center">
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 p-5 rounded-xl bg-white/70 border border-[#E5E3DC] shadow-sm">
             <div className="w-12 h-12 rounded-full bg-[#FFF8E7] border border-[#F3E5AB] flex items-center justify-center text-[#D4AF37] shrink-0">
               <Award className="w-6 h-6" />
@@ -375,20 +394,6 @@ export default function ArtCollectionsSection({ artworks = [] }: ArtCollectionsS
               </h4>
               <p className="text-xs text-[#666666] font-sans mt-0.5">
                 Every artwork is created with passion and attention to detail.
-              </p>
-            </div>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 p-5 rounded-xl bg-white/70 border border-[#E5E3DC] shadow-sm">
-            <div className="w-12 h-12 rounded-full bg-[#F0FDF4] border border-[#BBF7D0] flex items-center justify-center text-[#16A34A] shrink-0">
-              <Award className="w-6 h-6" />
-            </div>
-            <div className="text-center sm:text-left">
-              <h4 className="font-serif text-base font-bold text-[#1A1A1A]">
-                Premium Photo Framing
-              </h4>
-              <p className="text-xs text-[#666666] font-sans mt-0.5">
-                Crafted into physical high-end framed photo products & delivered to you.
               </p>
             </div>
           </div>

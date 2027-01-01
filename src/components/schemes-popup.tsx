@@ -200,15 +200,8 @@ export default function SchemesPopup({ isOpen, onClose }: SchemesPopupProps) {
     return `${mins}m left`;
   };
 
-  // Filter schemes: Active and Not Expired
-  const activeSchemes = schemes.filter((s) => {
-    if (s.active === false) return false;
-    if (s.expiresAt) {
-      const exp = new Date(s.expiresAt).getTime();
-      if (exp <= Date.now()) return false; // Hide expired schemes
-    }
-    return true;
-  });
+  // Schemes emptied
+  const activeSchemes: SchemeItem[] = [];
 
   return (
     <div

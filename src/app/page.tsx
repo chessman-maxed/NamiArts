@@ -155,7 +155,7 @@ export default function Home() {
 
   const contactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "nameearts@gmail.com";
   const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "919699338301";
-  const whatsappMessage = encodeURIComponent("Hello! I am interested in inquiring about and ordering a framed photo artwork from NamiArts.");
+  const whatsappMessage = encodeURIComponent("Hello! I am interested in inquiring about and purchasing an artwork from NamiArts.");
 
   return (
     <>
@@ -208,11 +208,11 @@ export default function Home() {
             </div>
 
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-neutral-900 tracking-wide mb-4">
-              Choose the Art. Choose the Frame. Make It Yours.
+              Choose the Art. Make It Yours.
             </h2>
 
             <p className="text-sm sm:text-base text-neutral-700 max-w-lg mb-3 leading-relaxed font-sans font-medium">
-              Explore our artwork collection, choose the artwork you love, select your preferred frame type and colour, and get it crafted as a beautiful physical photo frame.
+              Explore our artwork collection, choose the artwork you love, and get high-resolution original images crafted for your space.
             </p>
 
             <p className="text-sm sm:text-base text-amber-900 max-w-lg mb-4 leading-relaxed font-sans font-medium flex items-start gap-2 bg-amber-50 border border-amber-200 px-3.5 py-2.5 rounded-lg shadow-sm animate-scheme-glow hover:shadow-[0_0_25px_rgba(212,175,55,0.6)] transition-all">
@@ -222,7 +222,7 @@ export default function Home() {
 
             <p className="text-sm sm:text-base text-amber-900 max-w-lg mb-8 leading-relaxed font-sans font-medium flex items-start gap-2 bg-amber-50 border border-amber-200 px-3.5 py-2.5 rounded-lg shadow-sm animate-scheme-glow hover:shadow-[0_0_25px_rgba(212,175,55,0.6)] transition-all">
               <Sparkles className="w-5 h-5 shrink-0 text-amber-600 mt-0.5" />
-              <span>Note: We can make our artwork in 48 artwork styles on customer demand (Subject to approvel by namiarts)</span>
+              <span>Note: We can make our artwork in 60+ artwork styles on customer demand (Subject to approvel by namiarts)</span>
             </p>
           </div>
 
@@ -253,45 +253,6 @@ export default function Home() {
       <AnimatedSection direction="up">
         <ArtCollectionsSection artworks={artworks} />
       </AnimatedSection>
-
-      {/* Customer Journey 3-Step Process Section */}
-      <section className="py-12 md:py-16 bg-[#0c0906] border-t border-neutral-900 select-none">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="text-center mb-10">
-            <span className="text-xs uppercase tracking-widest text-[#d4af37] font-bold mb-2 block">Simple 3-Step Ordering</span>
-            <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white">How It Works</h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {/* Step 1 */}
-            <div className="p-6 rounded-2xl bg-neutral-900/60 border border-neutral-800 flex flex-col items-start relative group hover:border-[#d4af37]/40 transition-colors">
-              <span className="font-display text-3xl font-black text-[#d4af37] mb-3">01</span>
-              <h3 className="font-display text-lg font-bold text-white mb-2">Choose Your Artwork</h3>
-              <p className="text-sm text-neutral-400 leading-relaxed font-sans">
-                Browse the NamiArts collection and select the artwork design you want.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="p-6 rounded-2xl bg-neutral-900/60 border border-neutral-800 flex flex-col items-start relative group hover:border-[#d4af37]/40 transition-colors">
-              <span className="font-display text-3xl font-black text-[#d4af37] mb-3">02</span>
-              <h3 className="font-display text-lg font-bold text-white mb-2">Choose Your Frame</h3>
-              <p className="text-sm text-neutral-400 leading-relaxed font-sans">
-                Select your preferred frame type, style, finish, and colour.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="p-6 rounded-2xl bg-neutral-900/60 border border-neutral-800 flex flex-col items-start relative group hover:border-[#d4af37]/40 transition-colors">
-              <span className="font-display text-3xl font-black text-[#d4af37] mb-3">03</span>
-              <h3 className="font-display text-lg font-bold text-white mb-2">Get Your Frame</h3>
-              <p className="text-sm text-neutral-400 leading-relaxed font-sans">
-                Your selected artwork is crafted into a physical photo frame and delivered to you.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       {/* About Section with Scroll Animations */}
       <section ref={aboutSectionRef} id="about" className="py-16 md:py-24 border-t border-neutral-900 bg-neutral-950/20 relative overflow-hidden">
@@ -339,10 +300,10 @@ export default function Home() {
                   About NamiArts
                 </h2>
                 <p className="text-neutral-400 leading-relaxed font-sans mb-6">
-                  NamiArts is a premium artwork and custom photo frame brand. We design original visual masterworks and craft them into high-quality physical photo frames tailored for collectors, homeowners, and art enthusiasts.
+                  NamiArts is a premium original artwork brand. We design original visual masterworks tailored for collectors, homeowners, and art enthusiasts.
                 </p>
                 <p className="text-neutral-400 leading-relaxed font-sans mb-0">
-                  Every artwork is created originally by us and rendered with ultra-high resolution precision. Choose your preferred frame style and colour, and we will craft a physical photo frame to elevate your space.
+                  Every artwork is crafted from our own original artwork, enhanced with AI-assisted techniques, and rendered with ultra-high resolution precision to elevate your space.
                 </p>
               </div>
             </AnimatedSection>
@@ -365,12 +326,12 @@ export default function Home() {
         <div className="absolute inset-0 ambient-glow z-0" />
         <div className="max-w-4xl mx-auto px-6 text-center z-10 relative">
           <AnimatedSection direction="up">
-            <span className="text-xs uppercase tracking-widest text-[#d4af37] font-bold mb-3">Order Photo Frames</span>
+            <span className="text-xs uppercase tracking-widest text-[#d4af37] font-bold mb-3">Order Artworks</span>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-white tracking-wide mb-6">
-              Inquire & Order Your Frame
+              Inquire & Order Your Artwork
             </h2>
             <p className="text-neutral-400 max-w-xl mx-auto mb-8 leading-relaxed">
-              Interested in ordering a physical photo frame of any of our showcased artworks? Get in touch directly via WhatsApp or Email to choose your frame options and coordinate payment and delivery.
+              Interested in ordering any of our showcased artworks? Get in touch directly via WhatsApp or Email to coordinate payment and delivery.
             </p>
           </AnimatedSection>
 
@@ -379,13 +340,13 @@ export default function Home() {
             <div className="max-w-xl mx-auto mb-6 p-6 rounded-2xl bg-amber-500/5 border border-[#d4af37]/25 backdrop-blur-sm text-center hover:border-[#d4af37]/50 transition-colors duration-300">
               <span className="inline-flex items-center gap-1.5 text-xs text-[#d4af37] font-bold uppercase tracking-widest mb-2">
                 <Sparkles className="w-4 h-4 animate-pulse" />
-                Custom Frame Options
+                Custom Artwork Options
               </span>
               <h3 className="font-display text-lg font-bold text-white mb-2">
-                Frame Style & Color Customization
+                Style & Artwork Customization
               </h3>
               <p className="text-sm text-neutral-300 max-w-md mx-auto leading-relaxed">
-                Choose from a variety of frame materials, borders, and color finishes. Custom size and artwork personalization requests can also be accommodated.
+                Choose from 60+ artwork styles. Custom size and artwork personalization requests can also be accommodated.
               </p>
             </div>
           </AnimatedSection>
@@ -394,7 +355,7 @@ export default function Home() {
           <AnimatedSection direction="up" delay={0.2}>
             <div className="max-w-xl mx-auto mb-6 p-6 rounded-2xl bg-neutral-900/40 border border-neutral-855 text-center text-xs text-neutral-400 font-sans leading-relaxed">
               <strong className="text-neutral-200 block mb-1">Copyright License Disclaimer:</strong>
-              <strong>Purchasing a physical photo frame from NamiArts grants physical ownership of the framed product. All original artwork copyrights, intellectual property, and commercial distribution rights remain exclusively with NamiArts.</strong>
+              <strong>Purchasing an artwork from NamiArts grants personal use of the purchased image. All original artwork copyrights, intellectual property, and commercial distribution rights remain exclusively with NamiArts.</strong>
             </div>
           </AnimatedSection>
 

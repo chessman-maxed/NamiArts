@@ -82,17 +82,6 @@ interface Story {
   createdAt: any;
 }
 
-interface ReferralPartnerData {
-  id: string;
-  fullName: string;
-  age: number | string;
-  city: string;
-  gender: string;
-  phoneNumber: string;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  createdAt: any;
-}
-
 const getImageDimensions = (file: File): Promise<{ width: number; height: number }> => {
   return new Promise((resolve, reject) => {
     const img = new Image();
@@ -158,15 +147,11 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<"artworks" | "stories" | "schemes">("artworks");
 
   // Sidebar State
-  const [sidebarTab, setSidebarTab] = useState<"uploading" | "analytics" | "referrals">("uploading");
+  const [sidebarTab, setSidebarTab] = useState<"uploading" | "analytics">("uploading");
 
   // Visits Data States
   const [visits, setVisits] = useState<any[]>([]);
   const [fetchingVisits, setFetchingVisits] = useState(true);
-
-  // Referral Data States
-  const [referrals, setReferrals] = useState<ReferralPartnerData[]>([]);
-  const [fetchingReferrals, setFetchingReferrals] = useState(true);
 
   // Database Data States
   const [artworks, setArtworks] = useState<Artwork[]>([]);
@@ -332,26 +317,6 @@ export default function AdminDashboard() {
     }, (error) => {
       console.error("Error reading schemes:", error);
       setFetchingSchemes(false);
-    });
-
-    return () => unsubscribe();
-  }, [user, isAdmin]);
-
-  // Listen to Referrals Collection
-  useEffect(() => {
-    if (!user || !isAdmin) return;
-
-    const q = query(collection(db, "referrals"), orderBy("createdAt", "desc"));
-    const unsubscribe = onSnapshot(q, (snapshot) => {
-      const refList: ReferralPartnerData[] = [];
-      snapshot.forEach((doc) => {
-        refList.push({ id: doc.id, ...doc.data() } as ReferralPartnerData);
-      });
-      setReferrals(refList);
-      setFetchingReferrals(false);
-    }, (error) => {
-      console.error("Error reading referrals:", error);
-      setFetchingReferrals(false);
     });
 
     return () => unsubscribe();
@@ -1128,25 +1093,6 @@ export default function AdminDashboard() {
           >
             <BarChart3 className="w-4 h-4 shrink-0" />
             Analytics
-          </button>
-
-          <button
-            onClick={() => setSidebarTab("referrals")}
-            className={`flex-1 lg:flex-initial w-full flex items-center justify-center lg:justify-start gap-3 px-4 py-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer relative ${
-              sidebarTab === "referrals"
-                ? "bg-[#d4af37] text-black shadow-[0_4px_12px_rgba(214,175,55,0.2)] font-extrabold"
-                : "text-neutral-400 hover:text-white hover:bg-neutral-900 border border-transparent"
-            }`}
-          >
-            <Users className="w-4 h-4 shrink-0" />
-            Referrals
-            {referrals.length > 0 && (
-              <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ml-auto ${
-                sidebarTab === "referrals" ? "bg-black text-white" : "bg-[#d4af37]/20 text-[#d4af37]"
-              }`}>
-                {referrals.length}
-              </span>
-            )}
           </button>
         </aside>
 
@@ -2249,83 +2195,6 @@ export default function AdminDashboard() {
                     )}
                   </div>
                 </>
-              )}
-            </div>
-          ) : (
-            /* Section 3: Referrals View Panel */
-            <div className="bg-neutral-955 border border-neutral-900 rounded-2xl p-6 sm:p-8">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-neutral-900">
-                <div>
-                  <h2 className="font-display text-2xl font-bold text-white flex items-center gap-2.5">
-                    <Users className="w-6 h-6 text-[#d4af37]" />
-                    Referral Partner Registrations
-                  </h2>
-                  <p className="text-neutral-400 text-xs mt-1">
-                    All partner registrations submitted via the Referral Program form.
-                  </p>
-                </div>
-                <div className="px-4 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-xs font-bold text-[#d4af37] flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Total Registrations: {referrals.length}</span>
-                </div>
-              </div>
-
-              {fetchingReferrals ? (
-                <div className="py-16 text-center text-neutral-500 text-sm flex items-center justify-center gap-2">
-                  <Loader2 className="w-5 h-5 animate-spin text-[#d4af37]" />
-                  Loading referral registrations...
-                </div>
-              ) : referrals.length === 0 ? (
-                <div className="py-16 text-center text-neutral-500 text-sm space-y-2">
-                  <Users className="w-10 h-10 mx-auto text-neutral-700 mb-2" />
-                  <p className="font-semibold text-neutral-400">No referral registrations yet.</p>
-                  <p className="text-xs text-neutral-600">Submissions from the website /referral page will appear here automatically.</p>
-                </div>
-              ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs border-collapse">
-                    <thead>
-                      <tr className="border-b border-neutral-800 text-neutral-400 uppercase tracking-wider font-bold">
-                        <th className="py-3 px-3">Full Name</th>
-                        <th className="py-3 px-3">Phone Number</th>
-                        <th className="py-3 px-3">City</th>
-                        <th className="py-3 px-3">Age</th>
-                        <th className="py-3 px-3">Gender</th>
-                        <th className="py-3 px-3 text-right">Submitted At</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-neutral-900">
-                      {referrals.map((item) => {
-                        let dateStr = "Just Now";
-                        if (item.createdAt) {
-                          const dateObj = item.createdAt.toDate ? item.createdAt.toDate() : new Date(item.createdAt);
-                          dateStr = dateObj.toLocaleDateString("en-IN", {
-                            day: "numeric",
-                            month: "short",
-                            year: "numeric",
-                            hour: "2-digit",
-                            minute: "2-digit",
-                          });
-                        }
-
-                        return (
-                          <tr key={item.id} className="hover:bg-neutral-900/40 transition-colors">
-                            <td className="py-3.5 px-3 font-semibold text-white text-sm">{item.fullName}</td>
-                            <td className="py-3.5 px-3 font-mono text-[#d4af37] font-bold">
-                              <a href={`tel:${item.phoneNumber}`} className="hover:underline flex items-center gap-1.5">
-                                {item.phoneNumber}
-                              </a>
-                            </td>
-                            <td className="py-3.5 px-3 text-neutral-300 font-medium">{item.city}</td>
-                            <td className="py-3.5 px-3 text-neutral-300">{item.age}</td>
-                            <td className="py-3.5 px-3 text-neutral-400">{item.gender}</td>
-                            <td className="py-3.5 px-3 text-right text-neutral-500 font-mono text-[11px]">{dateStr}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
               )}
             </div>
           )}
