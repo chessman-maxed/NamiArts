@@ -2197,7 +2197,7 @@ export default function AdminDashboard() {
                 </>
               )}
             </div>
-          )}
+          ) : null}
         </div>
       </main>
 
